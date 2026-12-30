@@ -1,8 +1,11 @@
-# NYC Taxi ETL Pipeline with PySpark and Delta Lake
+# NYC Taxi ETL and Analytics with PySpark and Delta Lake
 
-An ETL pipeline that processes nearly 3 million New York City yellow taxi trips from January 2024. It checks the raw data for missing values, removes invalid trips, adds a pickup date and saves the result as a Delta table.
+A two-part data project on nearly 3 million New York City yellow taxi trips from January 2024:
 
-## Pipeline
+- **Part 1 – ETL:** a PySpark pipeline that validates, cleans and transforms the raw trips, then saves them as a Delta table.
+- **Part 2 – Business analysis:** a Jupyter notebook that joins the cleaned trips with the taxi zone lookup table to analyse them by location.
+
+## Part 1: ETL pipeline
 
 | Step | What it does |
 |---|---|
@@ -20,7 +23,7 @@ A trip is kept only if:
 - the passenger count is recorded and greater than 0
 - the pickup falls in January 2024
 
-## Results
+### Results
 
 | | Rows | Share of raw |
 |---|---|---|
@@ -31,12 +34,24 @@ A trip is kept only if:
 
 More than half of the removed trips were dropped because the passenger count was missing, so totals based on the cleaned data are lower than the raw totals.
 
+## Part 2: Business analysis
+
+The notebook `part2_etl/NYC_Taxi_Analytics.ipynb` combines two datasets:
+
+| Dataset | Role | Contents |
+|---|---|---|
+| Cleaned taxi trips (from Part 1) | Fact table | One row per trip: times, distance, fares and location IDs |
+| `taxi_zone_lookup.csv` | Dimension table | The borough and zone name for each location ID |
+
+The trip data identifies locations only by number. Joining it with the lookup table on the location ID turns those numbers into real place names, so the trips can be analysed by borough and zone.
+
 ## Tech stack
 
 - Python 3.13
 - PySpark 4.3.0
 - Delta Lake 4.5.0
 - Java 21
+- Jupyter Notebook
 
 ## Project structure
 
@@ -44,9 +59,12 @@ More than half of the removed trips were dropped because the passenger count was
 .
 ├── data/                  # Not included in the repository
 │   ├── yellow_tripdata_2024-01.parquet
-│   └── taxi_zone_lookup.csv
+│   ├── taxi_zone_lookup.csv
+│   └── cleaned_taxi_data/     # Created by Part 1
 ├── part1_etl/
 │   └── main.py
+├── part2_etl/
+│   └── NYC_Taxi_Analytics.ipynb
 └── README.md
 ```
 
@@ -55,26 +73,32 @@ More than half of the removed trips were dropped because the passenger count was
 1. Install Java, then the Python packages:
 
    ```bash
-   pip install pyspark==4.3.0 delta-spark==4.5.0
+   pip install pyspark==4.3.0 delta-spark==4.5.0 notebook
    ```
 
-2. Download the January 2024 yellow taxi file from the [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) page and put it in `data/`.
+2. Download the January 2024 yellow taxi file and the Taxi Zone Lookup Table (CSV) from the [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) page and put both in `data/`.
 
 3. Set up Hadoop for your system:
    - **Windows:** put `winutils.exe` and `hadoop.dll` in `C:\hadoop\bin`.
    - **macOS / Linux:** remove the `HADOOP_HOME` and `PATH` lines at the top of `main.py`.
 
-4. Run the pipeline:
+4. Run Part 1 to create the cleaned table:
 
    ```bash
    python part1_etl/main.py
+   ```
+
+5. Open the Part 2 notebook and run all cells:
+
+   ```bash
+   jupyter notebook part2_etl/NYC_Taxi_Analytics.ipynb
    ```
 
 The first run needs an internet connection to download the Delta Lake JARs. The cleaned table is saved to `data/cleaned_taxi_data`.
 
 ## Data source
 
-Trip data is published by the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
+The trip data and zone lookup table are published by the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page).
 
 ## Author
 
