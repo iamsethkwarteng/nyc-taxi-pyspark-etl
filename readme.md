@@ -45,7 +45,11 @@ The notebook `part2_etl/NYC_Taxi_Analytics.ipynb` combines two datasets:
 
 The trip data identifies locations only by number. Joining it with the lookup table on the location ID turns those numbers into real place names, so the trips can be analysed by borough and zone.
 
-### Top 5 pickup zones by revenue
+### Top pickup zones by revenue
+
+![Top 10 pickup zones by revenue](part2_etl/top_pickup_zones.png)
+
+The top 5 in detail:
 
 | Pickup zone | Borough | Trips | Revenue | Average per trip |
 |---|---|---|---|---|
@@ -67,6 +71,7 @@ Revenue is the sum of `total_amount`, which includes tolls, taxes, surcharges an
 - Delta Lake 4.5.0
 - Java 21
 - Jupyter Notebook
+- Matplotlib
 
 ## Project structure
 
@@ -79,7 +84,8 @@ Revenue is the sum of `total_amount`, which includes tolls, taxes, surcharges an
 ├── part1_etl/
 │   └── main.py
 ├── part2_etl/
-│   └── NYC_Taxi_Analytics.ipynb
+│   ├── NYC_Taxi_Analytics.ipynb
+│   └── top_pickup_zones.png
 └── README.md
 ```
 
@@ -88,7 +94,7 @@ Revenue is the sum of `total_amount`, which includes tolls, taxes, surcharges an
 1. Install Java, then the Python packages:
 
    ```bash
-   pip install pyspark==4.3.0 delta-spark==4.5.0 notebook
+   pip install pyspark==4.3.0 delta-spark==4.5.0 notebook matplotlib
    ```
 
 2. Download the January 2024 yellow taxi file and the Taxi Zone Lookup Table (CSV) from the [NYC TLC Trip Record Data](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) page and put both in `data/`.
