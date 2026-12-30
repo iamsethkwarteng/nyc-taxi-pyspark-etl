@@ -45,6 +45,21 @@ The notebook `part2_etl/NYC_Taxi_Analytics.ipynb` combines two datasets:
 
 The trip data identifies locations only by number. Joining it with the lookup table on the location ID turns those numbers into real place names, so the trips can be analysed by borough and zone.
 
+### Top 5 pickup zones by revenue
+
+| Pickup zone | Borough | Trips | Revenue | Average per trip |
+|---|---|---|---|---|
+| JFK Airport | Queens | 136,959 | $11.08M | $80.89 |
+| LaGuardia Airport | Queens | 86,561 | $5.75M | $66.39 |
+| Midtown Center | Manhattan | 134,965 | $3.23M | $23.97 |
+| Upper East Side South | Manhattan | 135,460 | $2.67M | $19.73 |
+| Times Sq/Theatre District | Manhattan | 98,960 | $2.66M | $26.87 |
+
+- **Airports lead on revenue.** JFK and LaGuardia pickups brought in about $16.8 million in January 2024.
+- **Trip value matters more than trip count.** JFK had about as many pickups as Midtown Center but earned 3.4 times as much, because its average trip was worth $80.89 compared with $23.97.
+
+Revenue is the sum of `total_amount`, which includes tolls, taxes, surcharges and card tips as well as the fare.
+
 ## Tech stack
 
 - Python 3.13
