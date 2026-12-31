@@ -68,12 +68,12 @@ def transform_data(df):
     return transformed_df
 
 def load_data(df,path):
-    print(f"Loading data into partitioned Parquet format at: {path}")
-    df.coalesce(1).write \
+    print(f"Loading data into partitioned Delta format at: {path}")
+    df.coalesce(1).write.format("delta") \
         .mode("overwrite") \
             .partitionBy("pickup_date") \
-                .parquet(path)
-                
+                .save(path)
+    print(f"Saved Delta table to: {path}")            
     print("ETL Job Finished Successfully!")            
     
 
